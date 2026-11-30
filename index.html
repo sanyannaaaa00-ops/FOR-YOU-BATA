@@ -1,0 +1,876 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise for You 💗</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #ffb6d9, #ff70b7, #ffc6e2);
+    color: #fff;
+}
+
+/* FLOATING GLOWING HEARTS */
+.hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    color: #fff0f8;
+    text-shadow: 0 0 10px #ff1493,
+                 0 0 20px #ff69b4,
+                 0 0 35px #ff1493;
+    animation: floatUp linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: 0.9; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* PAGE CONTAINERS */
+.page {
+    display: none;
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    padding: 30px 18px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.page.active {
+    display: flex;
+}
+
+.content {
+    width: 100%;
+    max-width: 650px;
+    padding: 35px 25px;
+    background: rgba(255,255,255,0.20);
+    border: 1px solid rgba(255,255,255,0.65);
+    border-radius: 25px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.45),
+                0 0 45px rgba(255,20,147,0.35);
+    backdrop-filter: blur(12px);
+}
+
+h1 {
+    font-size: clamp(25px, 6vw, 38px);
+    margin-bottom: 18px;
+    text-shadow: 0 0 12px #ff1493;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* MATH CHALLENGE */
+.challenge-title {
+    font-size: 27px;
+    font-weight: bold;
+    font-style: italic;
+    margin-bottom: 12px;
+}
+
+.wink {
+    font-size: 22px;
+}
+
+.equation {
+    margin: 28px 0;
+    padding: 20px 12px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.25);
+    font-size: clamp(17px, 4vw, 24px);
+    line-height: 2;
+    color: white;
+    overflow-wrap: anywhere;
+    text-shadow: 0 0 10px #ff1493;
+}
+
+input {
+    width: 100%;
+    max-width: 300px;
+    padding: 15px;
+    border: 2px solid white;
+    border-radius: 30px;
+    outline: none;
+    font-size: 18px;
+    text-align: center;
+    color: #d63384;
+    background: #fff7fc;
+    margin: 15px 0;
+}
+
+button {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #ff168d;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 15px #ff1493;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+button:hover {
+    transform: scale(1.06);
+    background: #e60073;
+    box-shadow: 0 0 25px white;
+}
+
+#feedback {
+    margin-top: 15px;
+    font-weight: bold;
+    min-height: 25px;
+}
+
+/* UNLOCKED PAGE */
+.unlock-title {
+    font-size: clamp(26px, 6vw, 40px);
+    color: white;
+    text-shadow: 0 0 15px #ff1493;
+}
+
+/* LETTER PAGE */
+.letter {
+    background: #fff7fb;
+    color: #bd397a;
+    text-align: left;
+    border-radius: 20px;
+    padding: 28px 23px;
+    box-shadow: 0 0 30px #ffb6d9;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.letter h2 {
+    text-align: center;
+    color: #e83e8c;
+    margin-bottom: 22px;
+    font-size: 26px;
+}
+
+.letter p {
+    margin-bottom: 18px;
+    font-size: 16px;
+}
+
+.signature {
+    text-align: right;
+    font-weight: bold;
+    color: #e83e8c;
+    margin-top: 25px;
+    font-size: 19px;
+}
+
+@media(max-width: 480px) {
+    .content {
+        padding: 27px 17px;
+    }
+
+    .letter {
+        padding: 22px 17px;
+    }
+
+    .letter p {
+        font-size: 15px;
+    }
+}
+
+/* =================================
+   PAGE 2: MIDNIGHT BLUE PRIMROSE
+================================= */
+
+.blue-bouquet-card {
+    background: radial-gradient(
+        ellipse at center,
+        #102c65 0%,
+        #071a42 55%,
+        #02091f 100%
+    );
+
+    border: 1px solid #398cff;
+
+    box-shadow:
+        0 0 25px #1268ff,
+        0 0 55px rgba(0, 90, 255, 0.7),
+        inset 0 0 35px rgba(30, 120, 255, 0.2);
+}
+
+.blue-bouquet-card .unlock-title {
+    color: #d9f0ff;
+    text-shadow:
+        0 0 10px #58aaff,
+        0 0 25px #007bff;
+}
+
+.blue-subtitle,
+.blue-message {
+    color: #d9efff;
+    text-shadow: 0 0 12px #168cff;
+}
+
+.blue-message {
+    font-style: italic;
+}
+
+/* BOUQUET AREA */
+.bouquet {
+    position: relative;
+    width: 300px;
+    height: 330px;
+    margin: 15px auto;
+    animation: bouquetFloat 4s ease-in-out infinite;
+}
+
+@keyframes bouquetFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* BLUE GLOW */
+.blue-glow {
+    position: absolute;
+    border-radius: 50%;
+    background: #168cff;
+    filter: blur(35px);
+    opacity: 0.4;
+}
+
+.glow-one {
+    width: 100px;
+    height: 100px;
+    top: 30px;
+    left: 25px;
+}
+
+.glow-two {
+    width: 120px;
+    height: 120px;
+    top: 10px;
+    left: 95px;
+}
+
+.glow-three {
+    width: 100px;
+    height: 100px;
+    top: 45px;
+    right: 5px;
+}
+
+/* GREEN LEAVES */
+.leaf {
+    position: absolute;
+    width: 65px;
+    height: 110px;
+
+    background: linear-gradient(
+        135deg,
+        #9bff9c,
+        #21b85b,
+        #064d35
+    );
+
+    border-radius: 100% 0 100% 0;
+
+    box-shadow:
+        0 0 10px #37ff79,
+        0 0 20px rgba(0, 255, 100, 0.5);
+
+    z-index: 2;
+}
+
+.leaf-one {
+    left: 35px;
+    top: 135px;
+    transform: rotate(-55deg);
+}
+
+.leaf-two {
+    right: 30px;
+    top: 140px;
+    transform: rotate(45deg);
+}
+
+.leaf-three {
+    left: 95px;
+    top: 175px;
+    transform: rotate(-25deg);
+}
+
+.leaf-four {
+    right: 80px;
+    top: 190px;
+    transform: rotate(30deg);
+}
+
+.leaf-five {
+    left: 120px;
+    top: 145px;
+    transform: rotate(65deg) scale(0.8);
+}
+
+/* GREEN STEMS */
+.stem {
+    position: absolute;
+    width: 5px;
+
+    background: linear-gradient(
+        to right,
+        #07502c,
+        #6cff91,
+        #08713b
+    );
+
+    border-radius: 10px;
+    transform-origin: top;
+
+    box-shadow: 0 0 8px #31ff78;
+
+    z-index: 1;
+}
+
+.stem-one {
+    height: 165px;
+    left: 75px;
+    top: 95px;
+    transform: rotate(15deg);
+}
+
+.stem-two {
+    height: 190px;
+    left: 145px;
+    top: 80px;
+}
+
+.stem-three {
+    height: 165px;
+    right: 65px;
+    top: 100px;
+    transform: rotate(-15deg);
+}
+
+/* BLUE PRIMROSES */
+.blue-flower {
+    position: absolute;
+    width: 105px;
+    height: 105px;
+    z-index: 5;
+    animation: bloomBlue 3s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 12px #168cff);
+}
+
+.flower-left {
+    top: 50px;
+    left: 12px;
+    transform: scale(0.75);
+    animation-delay: 0.5s;
+}
+
+.flower-middle {
+    top: 5px;
+    left: 100px;
+    z-index: 6;
+}
+
+.flower-right {
+    top: 55px;
+    right: 5px;
+    transform: scale(0.8);
+    animation-delay: 1s;
+}
+
+.blue-petal {
+    position: absolute;
+    width: 42px;
+    height: 60px;
+    top: 0;
+    left: 31px;
+
+    border-radius: 50% 50% 45% 45%;
+
+    transform-origin: 50% 100%;
+
+    background: linear-gradient(
+        145deg,
+        #d9f5ff 0%,
+        #75caff 35%,
+        #2586ed 70%,
+        #1748a5 100%
+    );
+
+    box-shadow:
+        inset -5px -5px 10px rgba(0, 30, 120, 0.3),
+        0 0 12px rgba(70, 170, 255, 0.6);
+}
+
+.bp1 { transform: rotate(0deg); }
+.bp2 { transform: rotate(72deg); }
+.bp3 { transform: rotate(144deg); }
+.bp4 { transform: rotate(216deg); }
+.bp5 { transform: rotate(288deg); }
+
+/* GOLDEN FLOWER CENTERS */
+.blue-center {
+    position: absolute;
+    width: 23px;
+    height: 23px;
+    top: 42px;
+    left: 40px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        #fffbd0,
+        #ffdf55,
+        #e99b18
+    );
+
+    box-shadow:
+        0 0 10px #fff3a0,
+        0 0 22px #ffcb38;
+
+    z-index: 7;
+}
+
+@keyframes bloomBlue {
+    from { scale: 0.35; }
+    to { scale: 1; }
+}
+
+/* GLOWING GREEN GRASS BASE */
+.grass-base {
+    position: absolute;
+    bottom: 5px;
+    left: 55px;
+
+    width: 190px;
+    height: 38px;
+
+    background: radial-gradient(
+        ellipse,
+        #aaff9b 0%,
+        #37e76c 35%,
+        #087b42 75%,
+        transparent 100%
+    );
+
+    border-radius: 50%;
+    filter: blur(5px);
+
+    box-shadow:
+        0 0 15px #39ff75,
+        0 0 30px #00ff66;
+
+    z-index: 6;
+}
+
+/* INDIVIDUAL GRASS BLADES */
+.grass {
+    position: absolute;
+    bottom: 22px;
+
+    width: 13px;
+    height: 55px;
+
+    background: linear-gradient(
+        to top,
+        #087b42,
+        #39ff75,
+        #b4ffb4
+    );
+
+    border-radius: 100% 0 0 0;
+    box-shadow: 0 0 10px #39ff75;
+    transform-origin: bottom;
+    z-index: 7;
+}
+
+.grass-one {
+    left: 75px;
+    transform: rotate(-35deg);
+}
+
+.grass-two {
+    left: 100px;
+    height: 65px;
+    transform: rotate(-20deg);
+}
+
+.grass-three {
+    left: 125px;
+    height: 48px;
+    transform: rotate(-10deg);
+}
+
+.grass-four {
+    left: 150px;
+    height: 60px;
+    transform: rotate(10deg);
+}
+
+.grass-five {
+    left: 175px;
+    height: 50px;
+    transform: rotate(25deg);
+}
+
+.grass-six {
+    left: 195px;
+    height: 65px;
+    transform: rotate(35deg);
+}
+
+.grass-seven {
+    left: 215px;
+    height: 45px;
+    transform: rotate(45deg);
+}
+
+/* BLUE SPARKLES */
+.sparkle {
+    position: absolute;
+    color: #d8f4ff;
+
+    text-shadow:
+        0 0 10px #51baff,
+        0 0 20px #168cff;
+
+    animation: sparkle 2s infinite alternate;
+    z-index: 8;
+}
+
+.s1 { top: 20px; left: 35px; font-size: 25px; }
+.s2 { top: 95px; right: 15px; font-size: 20px; }
+.s3 { top: 150px; left: 5px; font-size: 18px; }
+.s4 { top: 190px; right: 15px; font-size: 26px; }
+.s5 { top: 5px; right: 45px; font-size: 18px; }
+.s6 { top: 230px; left: 30px; font-size: 20px; }
+
+@keyframes sparkle {
+    from {
+        opacity: 0.3;
+        transform: scale(0.7) rotate(0deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.3) rotate(45deg);
+    }
+}
+
+/* BLUE BUTTON */
+.blue-bouquet-card button {
+    background: linear-gradient(
+        135deg,
+        #168cff,
+        #1646a8
+    );
+
+    box-shadow:
+        0 0 15px #168cff,
+        0 0 25px rgba(0, 100, 255, 0.5);
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<!-- PAGE 1: CHALLENGE -->
+<section class="page active" id="page1">
+<div class="content">
+
+    <div class="challenge-title">
+        A LITTLE CHALLENGE FOR YOU
+    </div>
+
+    <p>
+        Solve it to discover something special
+        <span class="wink">😉</span>
+    </p>
+
+    <div class="equation">
+        <b>
+        6! / (4! × 2!) + √2025 + (3⁴ + 5²) / 2
+        + log₂(1024) + ∫₀³ 2x dx + |−11|
+        </b>
+    </div>
+
+    <p>Find the answer to unlock the next page. 💗</p>
+
+    <input
+        type="number"
+        id="answer"
+        placeholder="Enter your answer here..."
+    >
+
+    <br>
+
+    <button onclick="checkAnswer()">
+        UNLOCK MY SURPRISE 💕
+    </button>
+
+    <div id="feedback"></div>
+
+</div>
+</section>
+
+<!-- PAGE 2: MIDNIGHT BLUE PRIMROSE GARDEN -->
+<section class="page" id="page2">
+<div class="content blue-bouquet-card">
+
+    <h1 class="unlock-title">
+        YOU UNLOCKED IT! 💙
+    </h1>
+
+    <p class="blue-subtitle">
+        A little surprise awaits you...
+    </p>
+
+    <!-- BLUE PRIMROSE BOUQUET -->
+    <div class="bouquet">
+
+        <div class="blue-glow glow-one"></div>
+        <div class="blue-glow glow-two"></div>
+        <div class="blue-glow glow-three"></div>
+
+        <!-- LEAVES -->
+        <div class="leaf leaf-one"></div>
+        <div class="leaf leaf-two"></div>
+        <div class="leaf leaf-three"></div>
+        <div class="leaf leaf-four"></div>
+        <div class="leaf leaf-five"></div>
+
+        <!-- STEMS -->
+        <div class="stem stem-one"></div>
+        <div class="stem stem-two"></div>
+        <div class="stem stem-three"></div>
+
+        <!-- LEFT PRIMROSE -->
+        <div class="blue-flower flower-left">
+            <div class="blue-petal bp1"></div>
+            <div class="blue-petal bp2"></div>
+            <div class="blue-petal bp3"></div>
+            <div class="blue-petal bp4"></div>
+            <div class="blue-petal bp5"></div>
+            <div class="blue-center"></div>
+        </div>
+
+        <!-- CENTER PRIMROSE -->
+        <div class="blue-flower flower-middle">
+            <div class="blue-petal bp1"></div>
+            <div class="blue-petal bp2"></div>
+            <div class="blue-petal bp3"></div>
+            <div class="blue-petal bp4"></div>
+            <div class="blue-petal bp5"></div>
+            <div class="blue-center"></div>
+        </div>
+
+        <!-- RIGHT PRIMROSE -->
+        <div class="blue-flower flower-right">
+            <div class="blue-petal bp1"></div>
+            <div class="blue-petal bp2"></div>
+            <div class="blue-petal bp3"></div>
+            <div class="blue-petal bp4"></div>
+            <div class="blue-petal bp5"></div>
+            <div class="blue-center"></div>
+        </div>
+
+        <!-- GLOWING GREEN GRASS -->
+        <div class="grass-base"></div>
+
+        <div class="grass grass-one"></div>
+        <div class="grass grass-two"></div>
+        <div class="grass grass-three"></div>
+        <div class="grass grass-four"></div>
+        <div class="grass grass-five"></div>
+        <div class="grass grass-six"></div>
+        <div class="grass grass-seven"></div>
+
+        <!-- BLUE SPARKLES -->
+        <span class="sparkle s1">✦</span>
+        <span class="sparkle s2">✧</span>
+        <span class="sparkle s3">✦</span>
+        <span class="sparkle s4">✧</span>
+        <span class="sparkle s5">✦</span>
+        <span class="sparkle s6">✧</span>
+
+    </div>
+
+    <p class="blue-message">
+        A flower as special as you. 💙
+    </p>
+
+    <p style="margin-top:15px;">
+        Are you ready? Hihi! ✨
+    </p>
+
+    <!-- ONLY ONE OPEN BUTTON -->
+    <button onclick="showPage('page3')">
+        OPEN YOUR SURPRISE 💌
+    </button>
+
+</div>
+</section>
+
+<!-- PAGE 3: LOVE LETTER -->
+<section class="page" id="page3">
+<div class="content">
+
+    <div class="letter">
+
+        <h2>Hi, lovelove! 💗</h2>
+
+        <p>
+        I don't know where to start, hihi. But as you can see,
+        hindi ako agad sumagot sa question mo because I wanted
+        to make an effort for you, too. I wanted to do something
+        special, even in my own little way, because you deserve
+        to be appreciated and efforted for, too. I'm actually
+        learning how to make a simple code just to create
+        something for you. It may not be much, but I hope it
+        makes you feel how much I appreciate you.
+        </p>
+
+        <p>
+        I'm genuinely thankful that I got to know you this year.
+        Of all the unexpected things that happened to me,
+        meeting you is definitely one of the sweetest. I never
+        really expected that someone would come into my life
+        and make ordinary days feel a little more special.
+        Thank you for making me smile, for making me feel
+        appreciated, and for giving me another reason to look
+        forward to the days ahead.
+        </p>
+
+        <p>
+        I may not know exactly what the future holds for us,
+        but I want to give this a chance. I want to get to know
+        you even more, make memories with you, support you,
+        and experience all the little things that come with
+        having someone special. I hope we get to grow together,
+        understand each other, and choose each other even on
+        days when things aren't always perfect.
+        </p>
+
+        <p>
+        And now, to finally answer your question...
+        <b>YES.</b> Hihi! I'm saying yes to you, and I'm excited
+        to see where this little story of ours will take us.
+        I hope this will be the beginning of something beautiful.
+        </p>
+
+        <p>
+        So, here's to us, lovelove. You asked the question,
+        and now you have your answer. I'm happy it's you. ❤️
+        </p>
+
+        <div class="signature">
+            - your yanyan 💗
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<script>
+
+// GENERATE FLOATING HEARTS
+const heartsContainer = document.getElementById("hearts");
+
+for (let i = 0; i < 45; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "♥";
+
+    heart.style.left = Math.random() * 100 + "%";
+    heart.style.fontSize = (12 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 8) + "s";
+    heart.style.animationDelay = (Math.random() * 8) + "s";
+
+    heartsContainer.appendChild(heart);
+}
+
+// CHECK ANSWER
+function checkAnswer() {
+    const answer = document.getElementById("answer").value;
+    const feedback = document.getElementById("feedback");
+
+    if (answer.trim() === "143") {
+        feedback.style.color = "#ffffff";
+        feedback.innerHTML = "CORRECT! YOU DID IT! 💗";
+
+        setTimeout(() => {
+            showPage("page2");
+        }, 900);
+
+    } else if (answer.trim() === "") {
+        feedback.style.color = "#ffffff";
+        feedback.innerHTML = "Please enter your answer first. 🥺";
+
+    } else {
+        feedback.style.color = "#fff0f5";
+        feedback.innerHTML = "Oops! Try again, lovelove. Hihi! 💕";
+    }
+}
+
+// SWITCH PAGES
+function showPage(pageId) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// ALLOW ENTER KEY
+document.getElementById("answer").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        checkAnswer();
+    }
+});
+
+</script>
+
+</body>
+</html>
